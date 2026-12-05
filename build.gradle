@@ -1,0 +1,34 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.dirga.aifloating'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dirga.aifloating"
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName "3.0"
+
+        // Kunci API dibaca dari GitHub Secret saat build (tidak ditulis di kode)
+        def aiKey = (System.getenv("AI_KEY") ?: "").trim()
+        def aiModel = (System.getenv("AI_MODEL") ?: "").trim()
+        if (aiModel.isEmpty()) { aiModel = "openrouter/free" }
+        buildConfigField "String", "AI_KEY", "\"${aiKey}\""
+        buildConfigField "String", "AI_MODEL", "\"${aiModel}\""
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
